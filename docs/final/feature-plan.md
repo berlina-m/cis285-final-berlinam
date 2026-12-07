@@ -194,3 +194,4 @@ The sequence will show both retrieving existing comments and submitting a new co
 | `final-demo` seed script and idempotent upserts                            | `npm run check-types`; the seed was not executed against a database                                                   | PASS      |
 | Regression suite                                                           | `npm test` — 44 suites, 524 tests passed                                                                              | PASS      |
 | Type safety                                                                | `npm run check-types` — no errors                                                                                     | PASS      |
+
