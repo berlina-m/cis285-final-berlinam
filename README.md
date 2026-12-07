@@ -1,3 +1,11 @@
+CIS 285 Final Project
+Berlina Mubake
+Feature added: Expense comments
+To access, go to https://scaling-winner-qv45jq66qgqj24vj7.github.dev//groups/final-demo, open ports, and select the globe beside Spliit(3000)
+Plan: https://github.com/berlina-m/cis285-final-berlinam/blob/main/docs/final/feature-plan.md
+Pull Request: https://github.com/berlina-m/cis285-final-berlinam/pull/3
+Credit to the original Spliit project
+
 # CIS 285 Final Project Starter (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.

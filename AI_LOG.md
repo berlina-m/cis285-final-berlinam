@@ -1,8 +1,8 @@
 Part 2
-1. "can you look at the existing split smart system and create a diagram based off of it"
-2. "can you create a class diagram of the existing prima models from prisma/schema.primsa"
-3. "explain both diagrams and include the appropriate files in both explainations. the first diagram should also include an explanation for the request: 'add an expense' from the react form"
-4. # Feature plan: <Expense comments>
+*1.* "can you look at the existing split smart system and create a diagram based off of it"
+*2.* "can you create a class diagram of the existing prima models from prisma/schema.primsa"
+*3.* "explain both diagrams and include the appropriate files in both explainations. the first diagram should also include an explanation for the request: 'add an expense' from the react form"
+*4.* # Feature plan: <Expense comments>
 
 ## 1. Existing system (Part A)
 Architecture: design/final/architecture.puml, explained in one paragraph.
@@ -27,7 +27,7 @@ and one sentence on what each does.
 - Sequence diagram: design/final/sequence.puml (UI -> tRPC -> Prisma)
 
 
-5. 
+*5.* 
 
 a. "You are working in a GitHub Codespace on my copy of Spliit (Next.js, TypeScript,
 tRPC, Prisma, PostgreSQL), on the current branch feature/<uniqname>-final.
@@ -52,53 +52,7 @@ you ran it.
 Finally, add a "Test results" table (requirement, test, pass/fail) to
 docs/final/feature-plan.md, and list the files I need to commit." \
 
-(ChatGPT's Answer)
-b. I’ll use the feature plan as the source of truth and keep the work on the existing branch—no branch creation, commits, or pushes. One important limitation: I can inspect and edit repository files if the GitHub connection permits it, but I can’t run commands inside your live Codespace terminal from this chat. I’ll distinguish any changes I can make from migrations and tests that still need to be run in the Codespace.
-
-I found the repository and confirmed the current branch is:
-
-feature/berlinam-final
-
-I did not create a branch or make any changes.
-Important blocker: the feature plan is missing
-I tried to read docs/final/feature-plan.md on that branch, but GitHub returned 404 — file not found. Since your instructions say to implement the feature exactly as planned, I shouldn't guess at the requirements or proceed based only on the earlier draft.
-
-I was able to verify some of the project's structure:
-- prisma/schema.prisma — PostgreSQL data models.
-- src/lib/api.ts — application data-access logic.
-- src/lib/schemas.ts — Zod validation schemas.
-- src/trpc/routers/groups/expenses/ — expense tRPC procedures.
-- messages/en-US.json — English UI text.
-- package.json — includes Jest (npm test) and TypeScript checking (npm run check-types).
-Why I haven't edited the files
-The GitHub file-editing connection available here saves changes by creating commits. That would violate your instruction not to commit. I also cannot execute Prisma migrations or run Jest inside your live Codespace terminal.
-What I need from you
-Please open your Codespace and check whether docs/final/feature-plan.md exists on feature/berlinam-final.
-
-If it exists locally, paste its contents here or attach the file. If it doesn't exist, we need to create it first.
-
-Once we have the plan, I can help you implement the feature in your Codespace step by step, including the Prisma model, migration, tRPC procedures, UI, three Jest tests, demo seed script, and final test-results table—without committing or pushing anything.
-I can help carry out this implementation, but I still need the actual contents of docs/final/feature-plan.md.
-
-I checked the feature/berlinam-final branch in your repository earlier, and that file returned 404. I don't want to implement the wrong feature based on assumptions.
-
-Please do this in your Codespace:
-1. Open the Explorer in VS Code.
-2. Look for docs/final/feature-plan.md.
-3. If it exists, open it and paste its contents here.
-4. If it doesn't exist, tell me, and we'll create it first.
-Once I have the plan, I'll help you implement it in the right order:
-1. Inspect the existing code and identify the exact files to change.
-2. Implement the database, API, and UI changes.
-3. Add at least three Jest unit tests.
-4. Add the idempotent seed:demo script.
-5. Run npx prisma migrate dev, npm test, and npm run check-types in your Codespace.
-6. Update the feature plan with the actual test results.
-7. List the files you need to commit.
-Your branch and Git history will remain untouched by commits or pushes from me.
-(I forgot to commit my feature plan)
-
-6. (outputs from commands)
+*6.* (outputs from commands)
  npm run check-types
 
 > spliit2@0.1.0 check-types
@@ -159,91 +113,7 @@ Snapshots:   0 total
 Time:        5.468 s
 Ran all test suites in 2 projects.
 
-7. chat solution
-
-We just need to get the Expense Comments feature implemented before worrying about submitting your project.
-Where you are right now
-You've already:
-- Run npm test successfully (510 tests passed).
-- Run npm run check-types without errors.
-- Created your feature plan in docs/final/feature-plan.md.
-- Identified which files need to change.
-What you haven't done yet is implement the Expense Comments feature.
-Step 1: Open your Codespace
-Open your GitHub Codespace for:
-
-berlina-m/cis285-final-berlinam
-
-Open the terminal at the bottom of VS Code.
-Step 2: Verify your branch
-Copy and run:
-pwd
-git branch --show-current
-git status
-
-
-You should be on:
-feature/berlinam-final
-
-
-Don't switch branches, commit, or push.
-Step 3: Open your coding agent
-Open the Copilot or Codex coding agent you have been using in VS Code.
-
-Give it this prompt:
-I need you to implement my Expense Comments feature for my CIS 285 final project.
-
-First, read:
-- docs/final/feature-plan.md
-- prisma/schema.prisma
-- src/lib/api.ts
-- src/lib/schemas.ts
-- src/trpc/routers/groups/expenses/index.ts
-- src/app/groups/[groupId]/expenses/edit-expense-form.tsx
-Follow the feature plan exactly.
-
-Implement all of the following:
-1. Add the ExpenseComment Prisma model and relationships.
-2. Create the database migration named add_expense_comments.
-3. Add functions to create and retrieve comments.
-4. Add Zod validation (1–1000 characters after trimming).
-5. Add tRPC procedures for listing and creating comments.
-6. Register the procedures in the expense router.
-7. Create the expense-comments.tsx component.
-8. Display comments on the expense edit page.
-9. Add English localization strings.
-10. Write at least three Jest unit tests.
-11. Add an idempotent seed:demo script that creates the final-demo group, three participants, sample expenses, and comments.
-Preserve existing functionality and existing database data. Do not edit old migrations or delete/reset the database. Do not modify .devcontainer/.
-
-Do not create branches, commit, or push.
-
-After implementation, run npm test and npm run check-types. Fix errors caused by your changes.
-
-Do not claim completion until all requirements are implemented. Report every changed and created file and the actual test results.
-
-Finally, update docs/final/feature-plan.md with a Test results table containing requirement, test, and pass/fail columns.
-
-
-
-
-Step 4: Let the coding agent finish
-It may ask you to approve commands, such as running a Prisma migration. Review the command before approving it.
-
-In particular:
-- Do not approve any command that resets or deletes your database.
-- Do not approve Git commit or push commands.
-- Do not let it modify .devcontainer/.
-Step 5: Come back here
-When the coding agent finishes, send me:
-1. Its final response.
-2. The list of changed files.
-3. Any errors it encountered.
-I'll compare the implementation against your feature plan and help you verify it.
-
-For now, just do Steps 1 and 2. Send me the terminal output, and we'll proceed together.
-
-8. more outputs
+*7.* more outputs
 
 Implemented Expense Comments end to end: comments are scoped to their group and expense, optionally attributed to the active participant, and validated after trimming to 1–1,000 characters. The edit page displays comments and supports posting new ones. The demo seed uses stable IDs and upserts.
 
@@ -544,5 +414,306 @@ Datasource "db": PostgreSQL database "postgres", schema "public" at "localhost"
 29 migrations found in prisma/migrations
 
 Database schema is up to date!
+*8.* more outputs
+s -p 2355 -o pid,cmd
+    PID CMD
+   2355 next-server (v16.3.8)
+s -p 2355 -o pid,cmd
+    PID CMD
+pm run dev
+
+> spliit2@0.1.0 dev
+> next dev
+
+▲ Next.js 16.3.8 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://172.18.0.2:3000
+- Environments: .env
+✓ Ready in 507ms
+✓ Running next.config.mjs took 88ms
+- Experiments (use with caution):
+  · serverActions
+
+○ Compiling / ...
+ GET / 200 in 111s (next.js: 110s, application-code: 1136ms)
+ GET / 200 in 593ms (next.js: 414ms, application-code: 179ms)
+ GET /groups 200 in 582ms (next.js: 159ms, application-code: 423ms)
+[browser] Image with src "/logo-with-text.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/groups" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en-US" dir="ltr" suppressHydrationWarning={true}>
+                          <ApplePwaSplash>
+                          <body
+                            className="min-h-[100dvh] flex flex-col items-stretch bg-slate-50 bg-opacity-30 dark:bg-ba..."
+-                           data-new-gr-c-s-check-loaded="14.1353.0"
+-                           data-gr-ext-installed=""
+                          >
+                  ...
+ 
+ GET /api/trpc/groups.list?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%7B%22groupIds%22%3A%5B%22D3BOmhzYrfYrNIaG1mebU%22%5D%7D%7D%7D 200 in 3.1s (next.js: 2.7s, application-code: 370ms)
+ GET /groups/D3BOmhzYrfYrNIaG1mebU 200 in 945ms (next.js: 797ms, application-code: 148ms)
+ GET /groups/D3BOmhzYrfYrNIaG1mebU 200 in 178ms (next.js: 24ms, application-code: 154ms)
+ GET /groups/D3BOmhzYrfYrNIaG1mebU 200 in 184ms (next.js: 18ms, application-code: 166ms)
+ GET /api/trpc/groups.get?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%7D%7D%7D 200 in 64ms (next.js: 37ms, application-code: 28ms)
+ GET /groups/D3BOmhzYrfYrNIaG1mebU/expenses 200 in 1580ms (next.js: 1470ms, application-code: 111ms)
+ GET /groups/D3BOmhzYrfYrNIaG1mebU/expenses 200 in 344ms (next.js: 48ms, application-code: 296ms)
+ GET /api/trpc/groups.expenses.list?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%2C%22limit%22%3A20%2C%22filter%22%3A%22%22%2C%22direction%22%3A%22forward%22%7D%7D%7D 200 in 357ms (next.js: 79ms, application-code: 279ms)
+ GET /groups/D3BOmhzYrfYrNIaG1mebU/expenses/Ed1137BRnPTjEW9Rzb7eH/edit 200 in 1024ms (next.js: 834ms, application-code: 191ms)
+ GET /api/trpc/categories.list,groups.expenses.get?batch=1&input=%7B%220%22%3A%7B%22json%22%3Anull%2C%22meta%22%3A%7B%22values%22%3A%5B%22undefined%22%5D%2C%22v%22%3A1%7D%7D%2C%221%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%2C%22expenseId%22%3A%22Ed1137BRnPTjEW9Rzb7eH%22%7D%7D%7D 200 in 84ms (next.js: 36ms, application-code: 48ms)
+ GET /api/trpc/groups.expenses.comments.list?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%2C%22expenseId%22%3A%22Ed1137BRnPTjEW9Rzb7eH%22%7D%7D%7D 500 in 20ms (next.js: 4ms, application-code: 16ms)
+ GET /api/trpc/groups.expenses.comments.list?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%2C%22expenseId%22%3A%22Ed1137BRnPTjEW9Rzb7eH%22%7D%7D%7D 500 in 25ms (next.js: 15ms, application-code: 10ms)
+ GET /api/trpc/groups.expenses.comments.list?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%2C%22expenseId%22%3A%22Ed1137BRnPTjEW9Rzb7eH%22%7D%7D%7D 500 in 41ms (next.js: 26ms, application-code: 16ms)
+ GET /api/trpc/groups.expenses.comments.list?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%2C%22expenseId%22%3A%22Ed1137BRnPTjEW9Rzb7eH%22%7D%7D%7D 500 in 43ms (next.js: 17ms, application-code: 27ms)
+ POST /api/trpc/groups.expenses.comments.create?batch=1 500 in 74ms (next.js: 24ms, application-code: 50ms)
+ GET /api/trpc/groups.get,categories.list,groups.expenses.get,groups.expenses.comments.list?batch=1&input=%7B%220%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%7D%7D%2C%221%22%3A%7B%22json%22%3Anull%2C%22meta%22%3A%7B%22values%22%3A%5B%22undefined%22%5D%2C%22v%22%3A1%7D%7D%2C%222%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%2C%22expenseId%22%3A%22Ed1137BRnPTjEW9Rzb7eH%22%7D%7D%2C%223%22%3A%7B%22json%22%3A%7B%22groupId%22%3A%22D3BOmhzYrfYrNIaG1mebU%22%2C%22expenseId%22%3A%22Ed1137BRnPTjEW9Rzb7eH%22%7D%7D%7D 207 in 74ms (next.js: 18ms, application-code: 57ms)
+ [
+    {
+        "error": {
+            "json": {
+                "message": "Cannot read properties of undefined (reading 'findMany')",
+                "code": -32603,
+                "data": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "httpStatus": 500,
+                    "stack": "TypeError: Cannot read properties of undefined (reading 'findMany')\n    at getExpenseComments (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/[root-of-the-server]__1mf8-x7._.js:1216:156)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async /workspaces/cis285-final-berlinam/.next/dev/server/chunks/[root-of-the-server]__1mf8-x7._.js:3072:22\n    at async resolveMiddleware (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_@trpc_server_dist_0_04xjz._.js:738:30)\n    at async callRecursive (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_@trpc_server_dist_0_04xjz._.js:774:16)\n    at async callRecursive (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_@trpc_server_dist_0_04xjz._.js:774:16)\n    at async procedure (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_@trpc_server_dist_0_04xjz._.js:798:24)\n    at async /workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_@trpc_server_dist_0_04xjz._.js:3117:31\n    at async Promise.all (index 0)\n    at async resolveResponse (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_@trpc_server_dist_0_04xjz._.js:3361:26)\n    at async fetchRequestHandler (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_@trpc_server_dist_0_04xjz._.js:32:12)\n    at async AppRouteRouteModule.do (/workspaces/cis285-final-berlinam/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.dev.js:5:42793)\n    at async AppRouteRouteModule.handle (/workspaces/cis285-final-berlinam/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.dev.js:5:50547)\n    at async responseGenerator (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_next_dist_1zucndo._.js:2346:30)\n    at async AppRouteRouteModule.handleResponse (/workspaces/cis285-final-berlinam/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.dev.js:1:260100)\n    at async handleResponse (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_next_dist_1zucndo._.js:2418:32)\n    at async Module.handler (/workspaces/cis285-final-berlinam/.next/dev/server/chunks/node_modules_next_dist_1zucndo._.js:2538:9)\n    at async DevServer.renderToResponseWithComponentsImpl (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/base-server.js:1537:9)\n    at async DevServer.renderPageComponent (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/base-server.js:1588:24)\n    at async DevServer.renderToResponseImpl (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/base-server.js:1638:32)\n    at async DevServer.pipeImpl (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/base-server.js:1088:25)\n    at async NextNodeServer.handleCatchallRenderRequest (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/next-server.js:338:17)\n    at async DevServer.handleRequestImpl (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/base-server.js:979:17)\n    at async /workspaces/cis285-final-berlinam/node_modules/next/dist/server/dev/next-dev-server.js:426:20\n    at async Span.traceAsyncFn (/workspaces/cis285-final-berlinam/node_modules/next/dist/trace/trace.js:164:20)\n    at async DevServer.handleRequest (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/dev/next-dev-server.js:422:24)\n    at async invokeRender (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/lib/router-server.js:306:21)\n    at async handleRequest (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/lib/router-server.js:508:24)\n    at async requestHandlerImpl (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/lib/router-server.js:565:13)\n    at async Server.requestListener (/workspaces/cis285-final-berlinam/node_modules/next/dist/server/lib/start-server.js:225:13)",
+                    "path": "groups.expenses.comments.list"
+                }
+            }
+        }
+    }
+]
+◇ injected env (3) from .env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 173ms
+Your branch and 'origin/feature/berlinam-final' have diverged,
+and have 2 and 3 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+* 24606f2 (HEAD -> feature/berlinam-final) commmit
+* a1dae09 step 3 commit
+| * bbbd386 (origin/feature/berlinam-final) AILOG
+| * 708cb01 xommit
+| * c86b10a commit
+|/  
+*   48ae3dc Merge pull request #1 from berlina-m/main
+From https://github.com/berlina-m/cis285-final-berlinam
+ * branch            feature/berlinam-final -> FETCH_HEAD
+fatal: Could not read from '.git/MERGE_MSG': No such file or directory
+ls: cannot access 'src/app/groups/[groupId]/expenses/expense-comments.tsx': No such file or directory
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $ git branch --show-current
+main
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $ find src -iname '*comment*'
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $ pwd
+/workspaces/cis285-final-berlinam
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/feature/berlinam-final
+  remotes/origin/main
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $ git switch -c feature/berlinam-final --track origin/feature/berlinam-final
+branch 'feature/berlinam-final' set up to track 'origin/feature/berlinam-final'.
+Switched to a new branch 'feature/berlinam-final'
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ git branch --show-current
+feature/berlinam-final
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ find src -iname '*comment*'
+@berlina-m ➜ /workspaces/cis285-final-berlinam (main) $ git switch -c feature/berlinam-final --track origin/feature/berlinam-final
+branch 'feature/berlinam-final' set up to track 'origin/feature/berlinam-final'.
+Switched to a new branch 'feature/berlinam-final'
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ git branch --show-current
+feature/berlinam-final
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ find src -iname '*comment*'
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ git log --oneline -8
+bbbd386 (HEAD -> feature/berlinam-final) AILOG
+708cb01 xommit
+c86b10a commit
+48ae3dc Merge pull request #1 from berlina-m/main
+8671e2b (origin/main, origin/HEAD, main) step 2
+98187dc plantuml diagram
+66de253 Initial commit
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ grep -Rni "ExpenseComment\|Expense Comments" src prisma/schema.prisma
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ grep -ni "comment" docs/final/feature-plan.md
+1:# Feature Plan: Expense Comments
+21:The following existing files will be involved in implementing expense comments:
+25:| `prisma/schema.prisma` | Defines the database models. I will add the new `ExpenseComment` model and its relationships to `Expense` and `Participant`. |
+26:| `src/lib/api.ts` | Contains application logic and Prisma database operations. I will add functions to create and retrieve expense comments. |
+27:| `src/trpc/routers/groups/expenses/index.ts` | Registers the existing expense procedures. I will add the comments procedures to this router. |
+28:| `src/app/groups/[groupId]/expenses/edit-expense-form.tsx` | Loads and updates an existing expense. I will integrate the expense comments section into this component. |
+34:| `src/trpc/routers/groups/expenses/comments/list.procedure.ts` | Defines the tRPC query for retrieving comments belonging to an expense. |
+35:| `src/trpc/routers/groups/expenses/comments/create.procedure.ts` | Defines the tRPC mutation for submitting a new comment. |
+36:| `src/app/groups/[groupId]/expenses/expense-comments.tsx` | Displays existing comments and provides a form for adding new comments. |
+38:I will also update `src/lib/schemas.ts` with validation for comment submissions.
+44:**FR-01: View expense comments**
+46:Users must be able to view comments associated with an expense.
+48:- Given an expense has existing comments,
+50:- Then the application displays its comments with the author's name and date.
+52:**FR-02: Add an expense comment**
+54:Users must be able to submit a comment on an existing expense.
+57:- When the user enters a valid comment and submits it,
+58:- Then the comment is saved and appears in the expense's comment section.
+60:**FR-03: Validate comments**
+62:The application must validate comments before saving them.
+64:- Given a user is entering a comment,
+65:- When the user submits an empty comment or a comment longer than 1,000 characters,
+68:**FR-04: Associate comments with the correct expense**
+70:Every comment must belong to the expense where it was submitted.
+72:- Given a user submits a comment on an expense,
+73:- When the comment is saved,
+74:- Then the comment is associated with that expense and does not appear under another expense.
+80:Adding expense comments must not interfere with existing expense creation, editing, deletion, group balances, or expense-splitting functionality.
+86:- Editing previously submitted comments.
+87:- Deleting comments.
+88:- Replying to individual comments or creating discussion threads.
+89:- Adding images or attachments to comments.
+90:- Real-time notifications when someone posts a comment.
+97:I will add a new Prisma model named `ExpenseComment` to `prisma/schema.prisma`.
+103:| `id` | String | Unique primary key for each comment. |
+104:| `content` | String | The text of the comment. |
+105:| `createdAt` | DateTime | Records when the comment was created. |
+106:| `expenseId` | String | Identifies the expense the comment belongs to. |
+107:| `participantId` | String? | Identifies the participant who wrote the comment, when available. |
+109:The `ExpenseComment` model will have a required relationship with `Expense` and an optional relationship with `Participant`. Deleting an expense will delete its associated comments. If a participant is deleted, the comment can remain while its participant association is set to null.
+111:The existing `Expense` model will gain a `comments` relationship, and the `Participant` model will gain an `expenseComments` relationship.
+113:**Proposed migration name:** `add_expense_comments`
+117:`npx prisma migrate dev --name add_expense_comments`
+123:**1. List comments**
+125:- Procedure: `groups.expenses.comments.list`
+130:- Purpose: Retrieves comments belonging to the specified expense, including their author information when available.
+133:**2. Create comment**
+135:- Procedure: `groups.expenses.comments.create`
+142:- Purpose: Creates a new comment associated with the specified expense.
+143:- Validation: Uses Zod to reject empty comments and comments exceeding the character limit. The server must verify that the expense belongs to the group and that the participant, if provided, belongs to that group.
+145:The procedures will call the corresponding functions in `src/lib/api.ts` to retrieve and save comments through Prisma.
+149:The expense edit page will be updated to include a comments section below the existing expense form.
+156:I will create a reusable component named `src/app/groups/[groupId]/expenses/expense-comments.tsx`.
+159:- Display the comments associated with the selected expense.
+160:- Show the comment author's participant name when available.
+161:- Display the date and time each comment was created.
+162:- Provide a text area for entering a new comment.
+164:- Display validation errors when a comment is invalid.
+165:- Refresh the comment list after a successful submission.
+171:It will illustrate how a comment travels from the React interface through the tRPC API and application logic to the Prisma database.
+176:2. Expense Comments React Component
+178:4. Comments tRPC Procedure
+183:The sequence will show both retrieving existing comments and submitting a new comment. For a new comment, the server validates the input, verifies the expense and participant associations, saves the comment through Prisma, and returns the result to the React component.
+git fsck --no-reflogs --unreachable
+Checking ref database: 100% (1/1), done.
+Checking object directories: 100% (256/256), done.
+Checking objects: 100% (463/463), done.
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ git reflog --all -15
+cb4e4dc (origin/feature/berlinam-final) refs/remotes/origin/feature/berlinam-final@{0}: fetch origin feature/berlinam-final: fast-forward
+bbbd386 (HEAD -> feature/berlinam-final) refs/heads/feature/berlinam-final@{0}: branch: Created from origin/feature/berlinam-final
+bbbd386 (HEAD -> feature/berlinam-final) HEAD@{0}: checkout: moving from main to feature/berlinam-final
+8671e2b (origin/main, origin/HEAD, main) refs/remotes/origin/HEAD@{0}: fetch
+bbbd386 (HEAD -> feature/berlinam-final) refs/remotes/origin/feature/berlinam-final@{1}: fetch --unshallow --tags: storing head
+git ls-tree -r --name-only cb4e4dc | grep -i comment
+prisma/migrations/20261206000000_add_expense_comments/migration.sql
+src/app/groups/[groupId]/expenses/expense-comments.tsx
+src/lib/expense-comments.test.ts
+src/trpc/routers/groups/expenses/comments/create.procedure.ts
+src/trpc/routers/groups/expenses/comments/list.procedure.ts
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ find src -iname '*comment*'
+src/lib/expense-comments.test.ts
+src/app/groups/[groupId]/expenses/expense-comments.tsx
+src/trpc/routers/groups/expenses/comments
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ npx prisma migrate status
+◇ injected env (3) from .env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "postgres", schema "public" at "localhost"
+
+29 migrations found in prisma/migrations
+Following migration have not yet been applied:
+20261206000000_add_expense_comments
+
+To apply migrations in development run prisma migrate dev.
+To apply migrations in production run prisma migrate deploy.
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ npx prisma migrate status
+◇ injected env (3) from .env
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "postgres", schema "public" at "localhost"
+
+29 migrations found in prisma/migrations
+
+Database schema is up to date!
+expense-comments.tsx:44 
+ POST https://scaling-winner-qv45jq66qgqj24vj7-3000.app.github.dev/api/trpc/groups.expenses.comments.create?batch=1 500 (Internal Server Error)
+ pm run dev
+
+> spliit2@0.1.0 dev
+> next dev
+
+⚠ Port 3000 is in use by an unknown process, using available port 3001 instead.
+▲ Next.js 16.3.8 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://172.18.0.2:3001
+- Environments: .env
+✓ Ready in 563ms
+✓ Running next.config.mjs took 162ms
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          2355
+- Dir:          /workspaces/cis285-final-berlinam
+- Log:          .next/dev/logs/next-development.log
+
+You can access the existing server at http://localhost:3000,
+or run kill 2355 to stop it and start a new one.
+@berlina-m ➜ /workspaces/cis285-final-berlinam (feature/berlinam-final) $ ps -p 2355 -o pid,cmd
+    PID CMD
+   2355 next-server (v16.3.8)
+
 
 
