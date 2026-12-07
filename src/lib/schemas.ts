@@ -4,6 +4,13 @@ import * as z from 'zod'
 
 export const GROUP_INFORMATION_MAX = 10_000
 export const EXPENSE_NOTES_MAX = 5_000
+export const EXPENSE_COMMENT_MAX = 1_000
+
+export const expenseCommentSchema = z
+  .string()
+  .trim()
+  .min(1, 'commentRequired')
+  .max(EXPENSE_COMMENT_MAX, 'commentMax1000')
 
 export const groupFormSchema = z
   .object({

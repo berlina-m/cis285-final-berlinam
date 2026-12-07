@@ -499,6 +499,52 @@ export async function getExpense(groupId: string, expenseId: string) {
   })
 }
 
+export async function getExpenseComments(groupId: string, expenseId: string) {
+  const expense = await prisma.expense.findFirst({
+    where: { id: expenseId, groupId },
+    select: { id: true },
+  })
+  if (!expense) return null
+
+  return prisma.expenseComment.findMany({
+    where: { expenseId },
+    include: { participant: { select: { id: true, name: true } } },
+    orderBy: { createdAt: 'asc' },
+  })
+}
+
+export async function createExpenseComment(
+  groupId: string,
+  expenseId: string,
+  content: string,
+  participantId?: string,
+) {
+  const expense = await prisma.expense.findFirst({
+    where: { id: expenseId, groupId },
+    select: { id: true },
+  })
+  if (!expense) return null
+
+  if (participantId) {
+    const participant = await prisma.participant.findFirst({
+      where: { id: participantId, groupId },
+      select: { id: true },
+    })
+    if (!participant)
+      throw new Error(`Invalid participant ID: ${participantId}`)
+  }
+
+  return prisma.expenseComment.create({
+    data: {
+      id: randomId(),
+      expenseId,
+      participantId,
+      content,
+    },
+    include: { participant: { select: { id: true, name: true } } },
+  })
+}
+
 export async function getActivities(
   groupId: string,
   options?: { offset?: number; length?: number },

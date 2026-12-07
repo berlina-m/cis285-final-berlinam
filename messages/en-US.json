@@ -56,6 +56,21 @@
     "yourBalance": "Your balance:",
     "notInvolved": "You are not involved"
   },
+  "ExpenseComments": {
+    "title": "Comments",
+    "label": "Add a comment",
+    "placeholder": "Write a comment…",
+    "submit": "Post comment",
+    "submitting": "Posting…",
+    "characterCount": "{count}/{max} characters",
+    "empty": "No comments yet.",
+    "loading": "Loading comments…",
+    "loadError": "Comments could not be loaded. Please try again.",
+    "submitError": "Your comment could not be posted. Please try again.",
+    "anonymous": "Anonymous",
+    "commentRequired": "Enter a comment.",
+    "commentMax1000": "Comments must be no more than 1,000 characters."
+  },
   "Groups": {
     "myGroups": "My groups",
     "create": "Create",

@@ -1,4 +1,23 @@
-import { expenseFormSchema } from './schemas'
+import { expenseCommentSchema, expenseFormSchema } from './schemas'
+
+describe('expenseCommentSchema', () => {
+  it('trims surrounding whitespace from a valid comment', () => {
+    expect(expenseCommentSchema.parse('  Shared the receipt  ')).toBe(
+      'Shared the receipt',
+    )
+  })
+
+  it('rejects comments that are empty after trimming', () => {
+    expect(expenseCommentSchema.safeParse('   ').success).toBe(false)
+  })
+
+  it('accepts 1,000 characters and rejects 1,001', () => {
+    expect(expenseCommentSchema.safeParse('a'.repeat(1_000)).success).toBe(true)
+    expect(expenseCommentSchema.safeParse('a'.repeat(1_001)).success).toBe(
+      false,
+    )
+  })
+})
 
 function byAmountExpense(amount: string, shares: string[]) {
   return {
