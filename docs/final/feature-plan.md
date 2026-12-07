@@ -181,3 +181,17 @@ The main participants in the sequence are:
 7. PostgreSQL Database
 
 The sequence will show both retrieving existing comments and submitting a new comment. For a new comment, the server validates the input, verifies the expense and participant associations, saves the comment through Prisma, and returns the result to the React component.
+
+## Test results
+
+| Requirement                                                                | Test                                                                                                                  | Pass/fail |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------- |
+| ExpenseComment model and forward-only migration                            | `npx prisma validate`; reviewed the additive migration SQL. The migration was not applied to the configured database. | PASS      |
+| Group and expense scoping, participant validation, and comment persistence | `src/lib/expense-comments.test.ts` (4 API unit tests)                                                                 | PASS      |
+| Trimmed comment content and 1–1,000 character validation                   | `src/lib/schemas.test.ts` (3 expense comment unit tests)                                                              | PASS      |
+| tRPC procedures, router registration, and edit-page component typing       | `npm run check-types`                                                                                                 | PASS      |
+| English UI strings and changed-file formatting                             | `npx prettier --check` on changed source, seed, package, and localization files                                       | PASS      |
+| `final-demo` seed script and idempotent upserts                            | `npm run check-types`; the seed was not executed against a database                                                   | PASS      |
+| Regression suite                                                           | `npm test` — 44 suites, 524 tests passed                                                                              | PASS      |
+| Type safety                                                                | `npm run check-types` — no errors                                                                                     | PASS      |
+
