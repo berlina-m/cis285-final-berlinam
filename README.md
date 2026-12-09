@@ -1,7 +1,6 @@
-CIS 285 Final Project
 Berlina Mubake
 Feature added: Expense comments
-To access, go to https://scaling-winner-qv45jq66qgqj24vj7.github.dev//groups/final-demo, open ports, and select the globe beside Spliit(3000)
+To access, go to https://scaling-winner-qv45jq66qgqj24vj7.github.dev//groups/final-demo, open ports, right click the forwarded address of Spliit(3000), and make sure the port visibility is set to public before clicking open in browser.
 Plan: https://github.com/berlina-m/cis285-final-berlinam/blob/main/docs/final/feature-plan.md
 Pull Request: https://github.com/berlina-m/cis285-final-berlinam/pull/3
 Credit to the original Spliit project
